@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sheena Marie C. Cordova - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Poppins:wght@200;300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #ec4899;
+            --secondary: #f472b6;
+            --accent: #f9a8d4;
+            --bg: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #fbcfe8 100%);
+            --surface: rgba(255, 255, 255, 0.9);
+            --text: #4a1d3a;
+            --text-light: #a855f7;
+            --border: #f3e8ff;
+            --tulip-pink: #ec4899;
+            --tulip-light: #f9a8d4;
+            --tulip-dark: #be185d;
+            --petal-gradient: linear-gradient(145deg, #ec4899, #f472b6, #f9a8d4);
+        }
+        
+        [data-theme="dark"] {
+            --primary: #f472b6;
+            --secondary: #ec4899;
+            --accent: #f9a8d4;
+            --bg: linear-gradient(135deg, #1a0b14 0%, #2d1b2e 50%, #4a1d3a 100%);
+            --surface: rgba(45, 27, 46, 0.9);
+            --text: #fdf2f8;
+            --text-light: #f9a8d4;
+            --border: #4a1d3a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg);
+            z-index: -2;
+        }
+        
+        .mono { font-family: 'Dancing Script', cursive; }
+        .serif { font-family: 'Playfair Display', serif; }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+        }
+        
+        [data-theme="dark"] .glass {
+            background: rgba(30, 41, 59, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .gradient-text {
+            background: var(--petal-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .tulip-decoration {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: floatTulip 6s ease-in-out infinite;
+        }
+        
+        @keyframes floatTulip {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        .tulip-svg {
+            width: 100%;
+            height: 100%;
+            fill: var(--primary);
+        }
+        
+        .floating-nav {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 0.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        [data-theme="dark"] .floating-nav {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: hidden;
+            background: transparent;
+            border: 2px solid transparent;
+        }
+        
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--petal-gradient);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        
+        .nav-item:hover::before {
+            left: 0;
+        }
+        
+        .nav-item:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.3);
+            border-color: var(--primary);
+        }
+        
+        .nav-item.active {
+            background: var(--petal-gradient);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 12px 35px rgba(236, 72, 153, 0.6); }
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            gap: 1px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .grid-cell {
+            background: var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .grid-cell:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s infinite;
+            color: var(--primary);
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .skill-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+            width: 0%;
+            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary);
+        }
+        
+        [data-theme="dark"] .project-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .terminal {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .terminal-header {
+            background: #2d2d2d;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27ca3f; }
+        
+        .terminal-content {
+            padding: 1.5rem;
+            background: #1a1a1a;
+            color: #00ff00;
+            min-height: 200px;
+        }
+        
+        .code-line {
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        .code-line:nth-child(1) { animation-delay: 0.1s; }
+        .code-line:nth-child(2) { animation-delay: 0.2s; }
+        .code-line:nth-child(3) { animation-delay: 0.3s; }
+        .code-line:nth-child(4) { animation-delay: 0.4s; }
+        .code-line:nth-child(5) { animation-delay: 0.5s; }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .section-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            animation: bloomIn 1s ease-out;
+        }
+        
+        @keyframes bloomIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.8);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateY(-10px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .tab-content {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .tab-content.active {
+            opacity: 1;
+            transform: translateX(0);
+            animation: petalUnfold 0.8s ease-out;
+        }
+        
+        @keyframes petalUnfold {
+            0% {
+                opacity: 0;
+                transform: translateX(30px) rotateY(90deg);
+            }
+            50% {
+                opacity: 0.7;
+                transform: translateX(-5px) rotateY(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) rotateY(0deg);
+            }
+        }
+        
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: var(--petal-gradient);
+            border: none;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+        }
+        
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .magnetic-btn:hover::before {
+            left: 100%;
+        }
+        
+        .magnetic-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+            animation: petalGlow 0.6s ease-out;
+        }
+        
+        @keyframes petalGlow {
+            0% { box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3); }
+            50% { box-shadow: 0 12px 35px rgba(236, 72, 153, 0.6); }
+            100% { box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4); }
+        }
+        
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            color: var(--text);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-label {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -0.5rem;
+            left: 0.75rem;
+            font-size: 0.875rem;
+            color: var(--primary);
+            background: var(--surface);
+            padding: 0 0.5rem;
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.35s;
+            transform-origin: 50% 50%;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--border);
+            z-index: 1001;
+        }
+        
+        .scroll-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .floating-nav {
+                position: fixed;
+                bottom: 2rem;
+                top: auto;
+                left: 1rem;
+                right: 1rem;
+                transform: none;
+                border-radius: 16px;
+                padding: 1rem;
+            }
+            
+            .nav-items {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 0.5rem;
+            }
+            
+            .nav-item {
+                padding: 0.75rem;
+                text-align: center;
+                font-size: 0.875rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator">
+        <div class="scroll-progress" id="scrollProgress"></div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements" id="floatingElements"></div>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <div class="nav-items flex space-x-2">
+            <div class="nav-item active" data-section="home">Home</div>
+            <div class="nav-item" data-section="about">About</div>
+            <div class="nav-item" data-section="skills">Skills</div>
+            <div class="nav-item" data-section="projects">Projects</div>
+            <div class="nav-item" data-section="contact">Contact</div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="hero-grid" id="heroGrid"></div>
+        
+        <!-- Tulip Decorations -->
+        <div class="tulip-decoration" style="top: 10%; left: 10%; animation-delay: 0s;">
+            <svg class="tulip-svg" viewBox="0 0 100 120">
+                <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--primary)"/>
+                <path d="M50 80 L50 110" stroke="var(--tulip-dark)" stroke-width="3" fill="none"/>
+                <path d="M45 95 Q50 90, 55 95" stroke="var(--tulip-dark)" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        <div class="tulip-decoration" style="top: 20%; right: 15%; animation-delay: 2s;">
+            <svg class="tulip-svg" viewBox="0 0 100 120">
+                <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--secondary)"/>
+                <path d="M50 80 L50 110" stroke="var(--tulip-dark)" stroke-width="3" fill="none"/>
+                <path d="M45 95 Q50 90, 55 95" stroke="var(--tulip-dark)" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        <div class="tulip-decoration" style="bottom: 20%; left: 20%; animation-delay: 4s;">
+            <svg class="tulip-svg" viewBox="0 0 100 120">
+                <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--accent)"/>
+                <path d="M50 80 L50 110" stroke="var(--tulip-dark)" stroke-width="3" fill="none"/>
+                <path d="M45 95 Q50 90, 55 95" stroke="var(--tulip-dark)" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="section-reveal tab-content active">
+                <div class="mono text-lg mb-4 typing-cursor" id="greeting" style="color: var(--primary);">
+                    Welcome to my garden...
+                </div>
+                <h1 class="serif text-6xl md:text-8xl font-light mb-6 tracking-tight">
+                    <span class="gradient-text">Sheena Marie</span>
+                </h1>
+                <h2 class="serif text-2xl md:text-4xl font-light mb-8" style="color: var(--text-light);">
+                    C. Cordova
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto mb-12 leading-relaxed">
+                    Software Analyst & Programmer crafting elegant solutions through clean code and innovative thinking
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+                    <button class="magnetic-btn px-8 py-4 bg-blue-600 text-white rounded-full font-medium hover:bg-blue-700 transition-colors">
+                        View My Work
+                    </button>
+                    <button class="magnetic-btn px-8 py-4 border-2 border-blue-600 text-blue-600 rounded-full font-medium hover:bg-blue-600 hover:text-white transition-colors">
+                        Download Resume
+                    </button>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 max-w-md mx-auto">
+                    <div class="text-center">
+                        <div class="stats-counter" data-target="50">0</div>
+                        <div class="text-sm text-gray-500">Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="stats-counter" data-target="5">0</div>
+                        <div class="text-sm text-gray-500">Years Exp</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="stats-counter" data-target="100">0</div>
+                        <div class="text-sm text-gray-500">Clients</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Theme Toggle -->
+        <button id="themeToggle" class="fixed top-6 right-6 p-3 bg-white border border-gray-200 rounded-full shadow-lg hover:shadow-xl transition-all z-50">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+            </svg>
+        </button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="section-reveal">
+                <h2 class="serif text-4xl font-light text-center mb-16 tab-content">
+                    <span class="gradient-text">About Me</span>
+                    <div class="tulip-decoration" style="position: absolute; top: -20px; right: 30%; width: 30px; height: 40px; opacity: 0.3;">
+                        <svg class="tulip-svg" viewBox="0 0 100 120">
+                            <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--primary)"/>
+                        </svg>
+                    </div>
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div class="tab-content">
+                        <div class="terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-dot dot-red"></div>
+                                <div class="terminal-dot dot-yellow"></div>
+                                <div class="terminal-dot dot-green"></div>
+                                <span class="text-gray-400 text-sm ml-4">~/about-sheena</span>
+                            </div>
+                            <div class="terminal-content">
+                                <div class="code-line">$ cat profile.json</div>
+                                <div class="code-line">{</div>
+                                <div class="code-line">  "name": "Sheena Marie C. Cordova",</div>
+                                <div class="code-line">  "role": "Software Analyst & Programmer",</div>
+                                <div class="code-line">  "passion": "Clean Code & Innovation",</div>
+                                <div class="code-line">  "location": "San Francisco, CA",</div>
+                                <div class="code-line">  "status": "Available for opportunities"</div>
+                                <div class="code-line">}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6 tab-content">
+                        <p class="text-lg leading-relaxed" style="color: var(--text-light);">
+                            I'm a passionate software analyst and programmer with a deep love for creating 
+                            efficient, scalable solutions. My journey in technology spans across system 
+                            architecture, data analysis, and full-stack development.
+                        </p>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            I believe in the power of clean code, thoughtful design, and continuous learning. 
+                            Every project is an opportunity to push boundaries and deliver exceptional results.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 gap-6 mt-12">
+                            <div class="text-center p-6 bg-white border border-gray-200 rounded-2xl hover:shadow-lg transition-shadow">
+                                <div class="text-3xl mb-3">🚀</div>
+                                <h3 class="font-semibold mb-2">Performance</h3>
+                                <p class="text-sm text-gray-600">Optimized solutions that scale</p>
+                            </div>
+                            <div class="text-center p-6 bg-white border border-gray-200 rounded-2xl hover:shadow-lg transition-shadow">
+                                <div class="text-3xl mb-3">🎯</div>
+                                <h3 class="font-semibold mb-2">Precision</h3>
+                                <p class="text-sm text-gray-600">Attention to every detail</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="section-reveal">
+                <h2 class="serif text-4xl font-light text-center mb-16 tab-content relative">
+                    <span class="gradient-text">Technical Skills</span>
+                    <div class="tulip-decoration" style="position: absolute; top: -15px; left: 25%; width: 25px; height: 35px; opacity: 0.4;">
+                        <svg class="tulip-svg" viewBox="0 0 100 120">
+                            <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--secondary)"/>
+                        </svg>
+                    </div>
+                </h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <!-- Programming Languages -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-semibold mb-6 gradient-text">Languages</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Python</span>
+                                    <span class="text-sm text-gray-500">95%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">JavaScript</span>
+                                    <span class="text-sm text-gray-500">92%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="92%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Java</span>
+                                    <span class="text-sm text-gray-500">88%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="88%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">C#</span>
+                                    <span class="text-sm text-gray-500">85%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Frameworks -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-semibold mb-6 gradient-text">Frameworks</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">React</span>
+                                    <span class="text-sm text-gray-500">94%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="94%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Django</span>
+                                    <span class="text-sm text-gray-500">90%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Node.js</span>
+                                    <span class="text-sm text-gray-500">87%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="87%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Spring Boot</span>
+                                    <span class="text-sm text-gray-500">82%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="82%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tools & Cloud -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
+                        <h3 class="text-xl font-semibold mb-6 gradient-text">Tools & Cloud</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">AWS</span>
+                                    <span class="text-sm text-gray-500">91%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="91%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Docker</span>
+                                    <span class="text-sm text-gray-500">86%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="86%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">PostgreSQL</span>
+                                    <span class="text-sm text-gray-500">89%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="89%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-medium">Git</span>
+                                    <span class="text-sm text-gray-500">93%</span>
+                                </div>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" data-width="93%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Circular Progress Skills -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="progress-ring w-24 h-24" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--primary)" stroke-width="12" 
+                                        stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="33.929" 
+                                        class="progress-ring-circle" data-progress="90"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-xl font-bold text-blue-600">90%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold">Problem Solving</h4>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="progress-ring w-24 h-24" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--primary)" stroke-width="12" 
+                                        stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="50.894" 
+                                        class="progress-ring-circle" data-progress="85"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-xl font-bold text-blue-600">85%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold">System Design</h4>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="progress-ring w-24 h-24" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--primary)" stroke-width="12" 
+                                        stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="16.965" 
+                                        class="progress-ring-circle" data-progress="95"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-xl font-bold text-blue-600">95%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold">Code Quality</h4>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="relative w-24 h-24 mx-auto mb-4">
+                            <svg class="progress-ring w-24 h-24" viewBox="0 0 120 120">
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--border)" stroke-width="12"/>
+                                <circle cx="60" cy="60" r="54" fill="none" stroke="var(--primary)" stroke-width="12" 
+                                        stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="67.858" 
+                                        class="progress-ring-circle" data-progress="80"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-xl font-bold text-blue-600">80%</span>
+                            </div>
+                        </div>
+                        <h4 class="font-semibold">Team Leadership</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="section-reveal">
+                <h2 class="serif text-4xl font-light text-center mb-16 tab-content relative">
+                    <span class="gradient-text">Featured Projects</span>
+                    <div class="tulip-decoration" style="position: absolute; top: -10px; right: 20%; width: 28px; height: 38px; opacity: 0.35;">
+                        <svg class="tulip-svg" viewBox="0 0 100 120">
+                            <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--accent)"/>
+                        </svg>
+                    </div>
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <div class="project-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold gradient-text">AI Analytics Platform</h3>
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                        <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            A comprehensive analytics platform that leverages machine learning to provide 
+                            real-time insights and predictive analytics for business intelligence.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">TensorFlow</span>
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">AWS</span>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="magnetic-btn flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Live Demo
+                            </button>
+                            <button class="magnetic-btn flex-1 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-colors">
+                                View Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="project-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold gradient-text">Task Management System</h3>
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                        <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            A scalable task management system built with microservices architecture, 
+                            featuring real-time collaboration and advanced workflow automation.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Node.js</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">MongoDB</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Docker</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Kubernetes</span>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="magnetic-btn flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Live Demo
+                            </button>
+                            <button class="magnetic-btn flex-1 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-colors">
+                                View Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 3 -->
+                    <div class="project-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold gradient-text">Blockchain Supply Chain</h3>
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                        <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            A transparent supply chain tracking system using blockchain technology 
+                            to ensure product authenticity and traceability.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Solidity</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Web3.js</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">React</span>
+                            <span class="px-3 py-1 bg-purple-100 text-purple-800 text-xs rounded-full">Ethereum</span>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="magnetic-btn flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Live Demo
+                            </button>
+                            <button class="magnetic-btn flex-1 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-colors">
+                                View Code
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 4 -->
+                    <div class="project-card">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-semibold gradient-text">Real-time Data Pipeline</h3>
+                            <div class="flex space-x-2">
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z"/>
+                                        <path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z"/>
+                                    </svg>
+                                </button>
+                                <button class="p-2 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            High-performance data processing pipeline capable of handling millions of 
+                            events per second with real-time analytics and monitoring.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-red-100 text-red-800 text-xs rounded-full">Apache Kafka</span>
+                            <span class="px-3 py-1 bg-orange-100 text-orange-800 text-xs rounded-full">Spark</span>
+                            <span class="px-3 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Python</span>
+                            <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full">ClickHouse</span>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="magnetic-btn flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Live Demo
+                            </button>
+                            <button class="magnetic-btn flex-1 px-4 py-2 border border-blue-600 text-blue-600 rounded-lg font-medium hover:bg-blue-600 hover:text-white transition-colors">
+                                View Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="section-reveal">
+                <h2 class="serif text-4xl font-light text-center mb-16 tab-content relative">
+                    <span class="gradient-text">Get In Touch</span>
+                    <div class="tulip-decoration" style="position: absolute; top: -12px; left: 35%; width: 26px; height: 36px; opacity: 0.4;">
+                        <svg class="tulip-svg" viewBox="0 0 100 120">
+                            <path d="M50 20 C30 20, 20 40, 30 60 C35 70, 45 75, 50 80 C55 75, 65 70, 70 60 C80 40, 70 20, 50 20 Z" fill="var(--primary)"/>
+                        </svg>
+                    </div>
+                </h2>
+                
+                <div class="grid lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                    <div>
+                        <h3 class="text-2xl font-light mb-8">Let's build something amazing together</h3>
+                        <p class="text-gray-600 mb-8 leading-relaxed text-lg">
+                            I'm always interested in new opportunities and exciting projects. 
+                            Whether you have a question or just want to say hi, I'll try my best to get back to you!
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                        <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Email</div>
+                                    <div class="font-medium">sheena.cordova@email.com</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Location</div>
+                                    <div class="font-medium">San Francisco, CA</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-500">Phone</div>
+                                    <div class="font-medium">+1 (555) 123-4567</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4 mt-8">
+                            <button class="magnetic-btn p-3 bg-white border border-gray-200 rounded-xl hover:shadow-lg transition-all">
+                                <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </button>
+                            <button class="magnetic-btn p-3 bg-white border border-gray-200 rounded-xl hover:shadow-lg transition-all">
+                                <svg class="w-6 h-6 text-gray-800" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </button>
+                            <button class="magnetic-btn p-3 bg-white border border-gray-200 rounded-xl hover:shadow-lg transition-all">
+                                <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form class="space-y-6" id="contactForm">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="form-group">
+                                    <input type="text" class="form-input" placeholder=" " required>
+                                    <label class="form-label">Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" class="form-input" placeholder=" " required>
+                                    <label class="form-label">Email</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-input" placeholder=" " required>
+                                <label class="form-label">Subject</label>
+                            </div>
+                            <div class="form-group">
+                                <textarea rows="5" class="form-input resize-none" placeholder=" " required></textarea>
+                                <label class="form-label">Message</label>
+                            </div>
+                            <button type="submit" class="magnetic-btn w-full py-4 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-gray-200">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mono text-lg font-semibold gradient-text mb-4 md:mb-0">
+                    Sheena Marie C. Cordova
+                </div>
+                <div class="text-sm text-gray-500">
+                    © 2024 All rights reserved. Crafted with precision and passion.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        themeToggle.addEventListener('click', () => {
+            body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+            
+            // Update theme toggle icon
+            const icon = themeToggle.querySelector('svg path');
+            if (body.dataset.theme === 'dark') {
+                icon.setAttribute('d', 'M10 2L13.09 8.26L20 9L14 14.74L15.18 21.02L10 17.77L4.82 21.02L6 14.74L0 9L6.91 8.26L10 2Z');
+            } else {
+                icon.setAttribute('d', 'M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z');
+            }
+        });
+
+        // Floating Elements
+        function createFloatingElements() {
+            const container = document.getElementById('floatingElements');
+            const elementCount = 30;
+            
+            for (let i = 0; i < elementCount; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 15 + 's';
+                element.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                container.appendChild(element);
+            }
+        }
+
+        // Hero Grid
+        function createHeroGrid() {
+            const grid = document.getElementById('heroGrid');
+            const cellCount = 400; // 20x20 grid
+            
+            for (let i = 0; i < cellCount; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                grid.appendChild(cell);
+            }
+        }
+
+        // Typing Effect
+        function typeGreeting() {
+            const element = document.getElementById('greeting');
+            const text = 'Welcome to my garden...';
+            let index = 0;
+            
+            element.textContent = '';
+            
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, 120);
+                } else {
+                    element.classList.add('typing-cursor');
+                    // Add a gentle bloom effect after typing
+                    setTimeout(() => {
+                        element.style.animation = 'petalGlow 2s ease-in-out infinite';
+                    }, 500);
+                }
+            }
+            
+            setTimeout(type, 1000);
+        }
+
+        // Navigation
+        function initNavigation() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const sections = document.querySelectorAll('section');
+            
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const targetSection = item.dataset.section;
+                    const section = document.getElementById(targetSection);
+                    
+                    // Add tab animation to target section
+                    const tabContents = section.querySelectorAll('.tab-content');
+                    tabContents.forEach((content, index) => {
+                        content.classList.remove('active');
+                        setTimeout(() => {
+                            content.classList.add('active');
+                        }, index * 100);
+                    });
+                    
+                    section.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Update active nav item with animation
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+            
+            // Update active nav on scroll
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 200) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.dataset.section === current) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Scroll Progress
+        function updateScrollProgress() {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            
+            scrollProgress.style.width = scrollPercent + '%';
+        }
+
+        // Stats Counter
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.dataset.target);
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    counter.textContent = Math.floor(current);
+                }, 16);
+            });
+        }
+
+        // Intersection Observer
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        
+                        // Animate skill bars
+                        if (entry.target.closest('#skills')) {
+                            const skillBars = entry.target.querySelectorAll('.skill-progress');
+                            skillBars.forEach(bar => {
+                                const width = bar.dataset.width;
+                                setTimeout(() => {
+                                    bar.style.width = width;
+                                }, 200);
+                            });
+                        }
+                        
+                        // Animate counters
+                        if (entry.target.closest('#home')) {
+                            setTimeout(animateCounters, 500);
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+            
+            document.querySelectorAll('.section-reveal').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // Contact Form
+        function initContactForm() {
+            const form = document.getElementById('contactForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Show success message
+                const button = form.querySelector('button[type="submit"]');
+                const originalText = button.textContent;
+                
+                button.textContent = 'Message Sent!';
+                button.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                    form.reset();
+                }, 2000);
+            });
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingElements();
+            createHeroGrid();
+            typeGreeting();
+            initNavigation();
+            initScrollAnimations();
+            initContactForm();
+            
+            // Scroll progress
+            window.addEventListener('scroll', updateScrollProgress);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9804e64d0362fec3',t:'MTc1ODA3MzI2OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
